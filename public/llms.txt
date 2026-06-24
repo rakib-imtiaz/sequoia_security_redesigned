@@ -1,0 +1,50 @@
+# Sequoia Security
+
+> A BC-owned, BC-licensed security company based in Kamloops, British Columbia,
+> serving Kamloops and the surrounding BC-Interior communities. Sequoia is a
+> regional operator focused on being local, fast, and accountable — the
+> alternative to large national security vendors. NOT affiliated with any
+> national security company.
+
+## About
+- Name: Sequoia Security
+- Location: 293 Arrowstone Dr, Kamloops, BC, Canada
+- Service area: Kamloops and surrounding BC-Interior communities (NOT national)
+- Positioning: Local & accountable, fast response, trained & modern
+- 24/7 monitoring and emergency response
+
+## Services
+Protective (people) services:
+- Guard Services: /services/guard-services
+- Mobile Patrol & Emergency Response: /services/mobile-patrol
+- Loss Prevention: /services/loss-prevention
+- Event Security: /services/event-security
+- Parking Management: /services/parking-management
+- Investigations & Risk Management: /services/investigations
+
+Security technology services:
+- Operations Centre (24/7 Monitoring): /services/operations-centre
+- Integrated Security Systems: /services/integrated-systems
+- Alarm Systems: /services/alarm-systems
+- Access Control: /services/access-control
+- Video Surveillance: /services/video-surveillance
+
+## Industries
+Healthcare, Office & Commercial, Retail & Shopping Malls, Post-Secondary
+(Campus), Aviation, Industrial, Government & Infrastructure, Warehouse &
+Distribution. See /industries
+
+## Key pages
+- Home: /
+- All services: /services
+- Industries: /industries
+- Service area: /service-area
+- Why Sequoia: /company/why-sequoia
+- Careers: /company/careers
+- Contact / Request a Quote: /contact
+- Blog: /resources/blog
+- FAQ: /resources/faq
+
+## Contact
+- Request a quote: /contact
+- Phone: see /contact (24/7 line)

@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Sequoia Security, Variable-Brutalist / Kinetic-Mono Hybrid
+   Light paper base, inverted black "punch" panels, one red signal.
+   Archivo (variable display) · Inter (body) · Space Mono (labels).
+   Heavy editorial motion; respects prefers-reduced-motion.
+   ============================================================ */
+
+@theme {
+  /* ---- surfaces ---- */
+  --color-paper: #fafafa;      /* light page background */
+  --color-paper-2: #f1efe9;    /* faint raised light surface */
+  --color-ink: #0a0a0a;        /* near-black (text on light / bg of dark panels) */
+  --color-ink-2: #111111;      /* raised dark surface */
+  --color-bark: #161616;       /* dark cards */
+
+  /* ---- single signal accent (red) ---- */
+  --color-signal: #e12d2d;
+  --color-signal-soft: #ff4d4d;
+  --color-signal-dim: #b91c1c;
+
+  /* backward-compatible aliases (older components) */
+  --color-ember: #e12d2d;
+  --color-ember-soft: #ff4d4d;
+  --color-mint: #e12d2d;
+  --color-mint-d: #b91c1c;
+  --color-moss: #6b6b6b;
+
+  /* ---- text / neutrals ---- */
+  --color-bone: #f4f4f0;       /* light text on dark panels */
+  --color-bone-dim: #9a9a94;   /* muted text on dark */
+  --color-bone-faint: #6e6b63; /* faint on dark */
+  --color-muted: #6b6b6b;      /* muted text on light */
+  --color-muted-soft: #8a8883; /* fainter on light */
+
+  /* ---- utility ---- */
+  --color-danger: #e12d2d;
+
+  /* ---- typography ---- */
+  --font-display: var(--font-archivo), "Archivo", Impact, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  /* ---- fluid type scale ---- */
+  --text-step--1: clamp(0.78rem, 0.74rem + 0.18vw, 0.9rem);
+  --text-step-0: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+  --text-step-1: clamp(0.875rem, 0.77rem + 0.468vw, 1.12rem);
+  --text-step-2: clamp(1.19rem, 0.945rem + 1.17vw, 1.96rem);
+  --text-step-3: clamp(1.61rem, 1.19rem + 2.34vw, 3.22rem);
+  --text-step-4: clamp(2.1rem, 1.19rem + 4.992vw, 5.6rem);
+  --text-step-5: clamp(2.52rem, 0.84rem + 8.58vw, 9.1rem); /* hero monster */
+
+  /* ---- radii (brutalist = mostly square) ---- */
+  --radius-card: 2px;
+  --radius-lg: 2px;
+
+  /* ---- container ---- */
+  --spacing-maxw: 1320px;
+}
+
+:root {
+  --line: rgba(10, 10, 10, 0.14);          /* hairline on light */
+  --line-soft: rgba(10, 10, 10, 0.08);
+  --line-inv: rgba(244, 244, 240, 0.16);   /* hairline on dark */
+  --line-inv-soft: rgba(244, 244, 240, 0.09);
+  /* legacy aliases used by not-yet-reskinned components */
+  --line-strong: rgba(10, 10, 10, 0.22);
+
+  /* motion */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-snap: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-watch: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 720ms;
+  --dur-cine: 1200ms;
+
+  font-size: clamp(15px, 0.9rem + 0.25vw, 18px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-step-0);
+    line-height: 1.55;
+    font-feature-settings: "kern", "liga";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: #fff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* mobile: remove 300ms double-tap delay + the grey tap flash */
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .section {
+    padding-block: clamp(72px, 11vh, 152px);
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: var(--spacing-maxw);
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 56px);
+  }
+
+  .hairline {
+    border: 1px solid var(--line);
+  }
+
+  /* Inverted black "punch" panel, flips the neutral context to dark.
+     Children can use bone/bone-dim text + var(--line-inv) borders. */
+  .panel-ink {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+  }
+
+  /* Faint architectural grid backdrop (hero / feature blocks) */
+  .grid-bg {
+    background-image:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      linear-gradient(0deg, var(--line) 1px, transparent 1px);
+    background-size: 12.5% 25%;
+  }
+  .grid-bg--inv {
+    background-image:
+      linear-gradient(90deg, var(--line-inv-soft) 1px, transparent 1px),
+      linear-gradient(0deg, var(--line-inv-soft) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.05;
+    background-image: url("/images/textures/grain-overlay.svg");
+    background-size: 220px 220px;
+    mix-blend-mode: multiply;
+  }
+
+  .scrim-hero {
+    background:
+      linear-gradient(105deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.25) 45%, rgba(10,10,10,0.2) 100%),
+      linear-gradient(180deg, rgba(10,10,10,0.1) 0%, rgba(10,10,10,0.25) 50%, rgba(10,10,10,0.78) 100%);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    transform: translateY(-120%);
+    background: var(--color-signal);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    transition: transform var(--dur-fast) var(--ease-out-soft);
+  }
+  .skip-link:focus { transform: translateY(0); }
+}
+
+/* ============================================================
+   Keyframe library
+   ============================================================ */
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+@keyframes live-ping {
+  0% { transform: scale(0.4); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes live-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes map-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@keyframes ken-burns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes shimmer {
+  0%, 80%, 100% { left: -120%; }
+  40% { left: 140%; }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-line-rise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes intro-track {
+  0% { transform: scaleX(0); transform-origin: left; }
+  45% { transform: scaleX(1); transform-origin: left; }
+  55% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+@keyframes intro-word {
+  0% { opacity: 0; transform: translateY(26px) scale(0.96); }
+  35% { opacity: 1; transform: translateY(0) scale(1); }
+  78% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-18px) scale(0.98); }
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-rev {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes wipe-word {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@layer components {
+  .hero-enter {
+    opacity: 0;
+    animation: hero-rise 0.7s var(--ease-watch) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-line {
+    transform: translateY(110%);
+    animation: hero-line-rise 1s var(--ease-out-soft) forwards;
+    animation-delay: var(--d, 0ms);
+    will-change: transform;
+  }
+  .site-intro__track {
+    animation: intro-track 1.15s var(--ease-in-out) forwards;
+  }
+  .site-intro__word {
+    animation: intro-word 1.3s var(--ease-out-soft) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter, .hero-line {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+@layer utilities {
+  .animate-ken-burns {
+    animation: ken-burns 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .animate-marquee {
+    animation: marquee linear infinite;
+    will-change: transform;
+  }
+  .animate-marquee-rev {
+    animation: marquee-rev linear infinite;
+    will-change: transform;
+  }
+
+  /* CTA sheen (kinetic-mono), a single skewed highlight that sweeps */
+  .cta-shimmer { position: relative; overflow: hidden; }
+  .cta-shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-22deg);
+    animation: shimmer 3.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .live-pulse { position: relative; }
+  .live-pulse::before,
+  .live-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--color-signal);
+    animation: live-ping 2.4s ease-out infinite;
+  }
+  .live-pulse::after { animation-delay: 1.2s; }
+  .live-pulse > span { animation: live-dot 2.4s ease-in-out infinite; }
+
+  .img-hover-zoom { overflow: hidden; }
+  .img-hover-zoom img,
+  .img-hover-zoom > [data-image] {
+    transition: transform 1s var(--ease-out-soft), filter 0.6s ease;
+  }
+  .img-hover-zoom:hover img,
+  .img-hover-zoom:hover > [data-image] { transform: scale(1.06); }
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
